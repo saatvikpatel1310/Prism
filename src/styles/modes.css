@@ -78,11 +78,13 @@
     gap: var(--s-1);
   }
   .prism-app .topbar .refresh-label,
-  .prism-app .topbar .theme-btn {
+  .prism-app .topbar .theme-btn,
+  /* The page heading already names the page; on a phone the period picker needs the room. */
+  .prism-app .topbar .crumbs b {
     display: none;
   }
   .prism-app .topbar .select {
-    max-width: 128px;
+    max-width: 148px;
   }
   .prism-app .gpa-big {
     font-size: 64px;
