@@ -4,7 +4,8 @@
  * a positive day is in the past, a negative day is in the future.
  */
 
-export type Flag = 'missing' | 'excused' | 'nfg' | 'dropped' | 'hidden';
+/** `unposted`: only appears after /__demo/post, to demo "new since your last visit". */
+export type Flag = 'missing' | 'excused' | 'nfg' | 'dropped' | 'hidden' | 'unposted';
 
 /** [name, category, days ago, points possible, score or null (ungraded), flag?, note?] */
 export type AssignmentSpec = [string, string, number, number, number | null, Flag?, string?];
@@ -81,6 +82,7 @@ export const CLASSES: ClassSpec[] = [
       ['HW 3.1 ATP', 'Homework', 16, 10, 8],
       ['HW 3.4 Respiration', 'Homework', 6, 10, 10],
       ['HW 4.1 Cell Signaling', 'Homework', 2, 10, null, 'missing'],
+      ['HW 3.6 Fermentation', 'Homework', 1, 10, 10, 'unposted'],
       ['Unit 4 Test: Cell Communication', 'Tests', -6, 100, null],
       ['Cell Cycle Lab', 'Labs', -10, 40, null],
     ],
@@ -122,6 +124,7 @@ export const CLASSES: ClassSpec[] = [
       ['Problem Set 3', 'Homework', 17, 20, 20],
       ['Problem Set 4', 'Homework', 10, 20, null, 'missing'],
       ['Exponents Quiz', 'Quizzes', 8, 30, 28],
+      ['Logarithms Quiz', 'Quizzes', 1, 30, 29, 'unposted'],
       ['Desmos Activity', 'Homework', 7, 10, null, 'excused'],
       ['Chapter 3 Test', 'Tests', -4, 100, null],
     ],

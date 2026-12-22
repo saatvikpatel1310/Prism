@@ -18,6 +18,8 @@ const DAY = 864e5;
 const STANDARD: [string, number][] = [['A', 90], ['B', 80], ['C', 70], ['D', 60], ['F', 0]];
 const IGNORED = new Set(['excused', 'nfg', 'dropped']);
 
+/** Flipped by /__demo/post so screenshots can show grades that arrived since the last visit. */
+let posted = false;
 const sessions = new Map<string, { student: StudentSpec; classId?: number }>();
 const classesOf = (student: StudentSpec) => CLASSES.filter((c) => student.classes.includes(c.id));
 
@@ -34,7 +36,9 @@ function periodOf(gu: string | undefined) {
 
 function assignmentsIn(cls: ClassSpec, gu: string | undefined): [AssignmentSpec, number][] {
   const p = periodOf(gu);
-  return cls.assignments.map((a, i) => [a, i] as [AssignmentSpec, number]).filter(([a]) => a[2] <= p.from && a[2] >= p.to);
+  return cls.assignments
+    .map((a, i) => [a, i] as [AssignmentSpec, number])
+    .filter(([a]) => a[2] <= p.from && a[2] >= p.to && (posted || a[5] !== 'unposted'));
 }
 
 /** Missing work is entered as a zero, as teachers do. */
@@ -278,6 +282,10 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
       });
     }
     return send(res, 200, loginHtml());
+  }
+  if (path === '__demo/post' || path === '__demo/reset') {
+    posted = path === '__demo/post';
+    return send(res, 204, '', 'text/plain');
   }
   if (path === 'PXP2_Logout.aspx' || path === '__expire') {
     sessions.clear();
