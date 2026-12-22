@@ -12,13 +12,14 @@
  */
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { fileURLToPath } from 'node:url';
-import { CLASSES, DISTRICT, PERIODS, STUDENT, type AssignmentSpec, type ClassSpec } from './data.ts';
+import { CLASSES, DISTRICT, PERIODS, STUDENTS, type AssignmentSpec, type ClassSpec, type StudentSpec } from './data.ts';
 
 const DAY = 864e5;
 const STANDARD: [string, number][] = [['A', 90], ['B', 80], ['C', 70], ['D', 60], ['F', 0]];
 const IGNORED = new Set(['excused', 'nfg', 'dropped']);
 
-const sessions = new Map<string, { classId?: number }>();
+const sessions = new Map<string, { student: StudentSpec; classId?: number }>();
+const classesOf = (student: StudentSpec) => CLASSES.filter((c) => student.classes.includes(c.id));
 
 const date = (daysAgo: number) => {
   const d = new Date(Date.now() - daysAgo * DAY);
@@ -194,12 +195,12 @@ function navHtml(): string {
   return `<nav>${NAV.map(([href, name]) => `<a href="${href}?AGU=0" data-desc="${name}">${name}</a>`).join('')}<a href="PXP2_Logout.aspx">Log Out</a></nav>`;
 }
 
-function gradebookHtml(): string {
+function gradebookHtml(student: StudentSpec): string {
   const focus = {
     Schools: [
       {
         SchoolID: 101,
-        SchoolName: STUDENT.school,
+        SchoolName: student.school,
         GradingPeriods: PERIODS.map((p, i) => ({
           GU: p.gu,
           Name: p.name,
@@ -213,7 +214,7 @@ function gradebookHtml(): string {
       },
     ],
   };
-  const headers = CLASSES.map(
+  const headers = classesOf(student).map(
     (c) => `<div class="row gb-class-header gb-class-row" data-guid="${c.id}">
   <button class="btn btn-link course-title">${c.period}: ${esc(c.name)}</button>
   <div class="teacher-room">Room: ${c.room}</div>
@@ -269,7 +270,8 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
       const form = new URLSearchParams(await readBody(req));
       if (!form.get('ctl00$MainContent$password')) return send(res, 200, loginHtml('Invalid user ID or password.'));
       const id = Math.random().toString(36).slice(2);
-      sessions.set(id, {});
+      const who = /jamie/i.test(form.get('ctl00$MainContent$username') ?? '') ? STUDENTS.jamie : STUDENTS.alex;
+      sessions.set(id, { student: who });
       return send(res, 302, '', 'text/plain', {
         location: 'Home_PXP2.aspx',
         'set-cookie': `ASP.NET_SessionId=${id}; Path=/; HttpOnly`,
@@ -288,11 +290,11 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     return send(res, 200, loginHtml());
   }
 
-  if (/^(Home_PXP2|PXP2_Gradebook)\.aspx$/i.test(path)) return send(res, 200, gradebookHtml());
+  if (/^(Home_PXP2|PXP2_Gradebook)\.aspx$/i.test(path)) return send(res, 200, gradebookHtml(session.student));
 
   if (/^Service\/RTCommunication\.asmx\/XMLDoRequest$/i.test(path)) {
     const summary = {
-      students: [{ name: STUDENT.name, studentGU: STUDENT.studentGU, agu: 0, schoolName: STUDENT.school, grade: STUDENT.grade }],
+      students: [{ name: session.student.name, studentGU: session.student.studentGU, agu: 0, schoolName: session.student.school, grade: session.student.grade }],
     };
     return send(res, 200, `<RT><JSON_RESPONSE><![CDATA[${JSON.stringify(summary)}]]></JSON_RESPONSE></RT>`, 'text/xml');
   }
@@ -303,7 +305,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     const period = periodOf(request?.gradingPeriodGU);
     return json({
       d: {
-        Data: { Classes: CLASSES.map((c) => ({ ID: c.id, Name: c.name, TeacherName: c.teacher })) },
+        Data: { Classes: classesOf(session.student).map((c) => ({ ID: c.id, Name: c.name, TeacherName: c.teacher })) },
         FOCUS_KEY: `demo-${period.gu}`,
       },
     });
@@ -311,7 +313,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
 
   if (/^service\/PXP2Communication\.asmx\/LoadControl$/i.test(path)) {
     const { request } = JSON.parse((await readBody(req)) || '{}');
-    const cls = CLASSES.find((c) => c.id === Number(request?.parameters?.classID));
+    const cls = classesOf(session.student).find((c) => c.id === Number(request?.parameters?.classID));
     if (!cls) return json({ d: { Error: 'Class not found.' } });
     session.classId = cls.id;
     return json({ d: { Data: { html: classDetailHtml(cls, request?.parameters?.gradePeriodGU) } } });

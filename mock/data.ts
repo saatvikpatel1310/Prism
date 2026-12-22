@@ -23,12 +23,34 @@ export interface ClassSpec {
   assignments: AssignmentSpec[];
 }
 
-export const STUDENT = {
-  name: 'Rivera, Alex J',
-  studentGU: '6C1F0E2A-DEMO-4A8B-9C3D-000000000001',
-  school: 'Northwood High School',
-  grade: '10',
+export interface StudentSpec {
+  name: string;
+  studentGU: string;
+  school: string;
+  grade: string;
+  /** Ids of the classes this student takes. */
+  classes: number[];
+}
+
+/** Two siblings, so tests can prove one never sees the other's grades. Sign in as "jamie" for the second. */
+export const STUDENTS: Record<'alex' | 'jamie', StudentSpec> = {
+  alex: {
+    name: 'Rivera, Alex J',
+    studentGU: '6C1F0E2A-DEMO-4A8B-9C3D-000000000001',
+    school: 'Northwood High School',
+    grade: '10',
+    classes: [41001, 41002, 41003, 41004, 41005, 41006, 41007],
+  },
+  jamie: {
+    name: 'Rivera, Jamie L',
+    studentGU: '6C1F0E2A-DEMO-4A8B-9C3D-000000000002',
+    school: 'Northwood High School',
+    grade: '9',
+    classes: [41003, 41005, 41007],
+  },
 };
+
+export const STUDENT = STUDENTS.alex;
 
 export const DISTRICT = 'Northwood Unified School District (demo)';
 
