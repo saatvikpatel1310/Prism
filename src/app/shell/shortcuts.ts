@@ -28,12 +28,13 @@ export function useShortcuts(): void {
         $paletteOpen.value = !$paletteOpen.value;
         return;
       }
-      // Escape closes the topmost layer, then backs out to the overview.
+      // Escape closes the topmost layer, leaves a text field (so shortcuts work again), then backs out to the overview.
       if (e.key === 'Escape') {
         if ($shortcutsOpen.value) $shortcutsOpen.value = false;
         else if ($paletteOpen.value) $paletteOpen.value = false;
         else if ($drawerOpen.value) $drawerOpen.value = false;
-        else if (!isTyping(e) && $route.value.name !== 'overview') navigate({ name: 'overview' });
+        else if (isTyping(e)) (e.target as HTMLElement).blur();
+        else if ($route.value.name !== 'overview') navigate({ name: 'overview' });
         return;
       }
       if (isTyping(e) || e.metaKey || e.ctrlKey || e.altKey || $paletteOpen.value || $shortcutsOpen.value) return;
