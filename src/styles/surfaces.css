@@ -1,0 +1,118 @@
+/* ---------- Surfaces ---------- */
+.prism-app .card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-4);
+  box-shadow: var(--shadow-2);
+}
+.prism-app .panel {
+  padding: var(--s-5) var(--s-6);
+}
+.prism-app .panel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+  min-height: 30px;
+}
+.prism-app .panel-title {
+  font-size: var(--fs-15);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.prism-app .panel-sub {
+  color: var(--text-3);
+  font-size: var(--fs-13);
+}
+.prism-app .eyebrow {
+  font-size: var(--fs-11);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.prism-app .muted {
+  color: var(--text-3);
+}
+.prism-app .dim {
+  color: var(--text-2);
+}
+
+.prism-app .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-full);
+  font-size: var(--fs-11);
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--line);
+}
+.prism-app .chip svg {
+  width: 12px;
+  height: 12px;
+}
+.prism-app .chip.tone {
+  color: var(--gc);
+  background: color-mix(in srgb, var(--gc) 13%, transparent);
+  border-color: color-mix(in srgb, var(--gc) 24%, transparent);
+}
+.prism-app .chip.new {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: transparent;
+}
+.prism-app .chip.whatif {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.prism-app .letter {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 6px;
+  border-radius: 11px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--gc);
+  background: color-mix(in srgb, var(--gc) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gc) 26%, transparent);
+}
+.prism-app .letter.lg {
+  min-width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  font-size: 36px;
+}
+
+.prism-app .delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.prism-app .delta.up {
+  color: var(--g-a);
+}
+.prism-app .delta.down {
+  color: var(--g-f);
+}
+.prism-app .delta.flat {
+  color: var(--text-3);
+}
+.prism-app .delta svg {
+  width: 12px;
+  height: 12px;
+}
+

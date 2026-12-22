@@ -1,0 +1,237 @@
+/* ---------- Buttons & controls ---------- */
+.prism-app .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 36px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-2);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), opacity var(--t-fast);
+}
+.prism-app .btn:hover {
+  background: var(--surface-3);
+}
+.prism-app .btn:active {
+  transform: scale(0.97);
+}
+.prism-app .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.prism-app .btn svg {
+  width: 16px;
+  height: 16px;
+}
+.prism-app .btn-primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+.prism-app .btn-primary:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+.prism-app .btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-2);
+}
+.prism-app .btn-ghost:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.prism-app .btn-sm {
+  min-height: 30px;
+  padding: 0 var(--s-3);
+  font-size: var(--fs-12);
+}
+.prism-app .icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-2);
+  color: var(--text-2);
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.prism-app .icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.prism-app .icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.prism-app .kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-size: var(--fs-11);
+  font-weight: 600;
+  color: var(--text-3);
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  font-family: var(--font-sans);
+}
+.prism-app .search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 34px;
+  padding: 0 var(--s-2) 0 var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--fs-13);
+  transition: border-color var(--t-fast);
+}
+.prism-app .search-btn:hover {
+  border-color: var(--line-2);
+  color: var(--text-2);
+}
+.prism-app .search-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.prism-app .select,
+.prism-app .input {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  color: var(--text);
+  font-size: var(--fs-13);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+  min-width: 0;
+}
+.prism-app .select {
+  appearance: none;
+  padding-right: 30px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.prism-app .select option {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.prism-app .input::placeholder {
+  color: var(--text-3);
+}
+.prism-app .input:hover,
+.prism-app .select:hover {
+  border-color: var(--text-3);
+}
+.prism-app .input:focus,
+.prism-app .select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.prism-app .input.num {
+  text-align: right;
+}
+.prism-app input[type='number'] {
+  -moz-appearance: textfield;
+}
+.prism-app input[type='number']::-webkit-inner-spin-button,
+.prism-app input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.prism-app .seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--r-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.prism-app .seg button {
+  min-height: 28px;
+  padding: 0 var(--s-3);
+  border-radius: 7px;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-2);
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.prism-app .seg button:hover {
+  color: var(--text);
+}
+.prism-app .seg button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-1);
+}
+.prism-app[data-theme='light'] .seg button[aria-pressed='true'] {
+  background: #fff;
+}
+
+.prism-app .switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  font-size: var(--fs-13);
+}
+.prism-app .switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.prism-app .switch .track {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: var(--r-full);
+  background: var(--surface-3);
+  border: 1px solid var(--line-2);
+  transition: background var(--t-med) var(--ease);
+  flex: none;
+}
+.prism-app .switch .track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform var(--t-med) var(--ease-spring);
+}
+.prism-app .switch input:checked + .track {
+  background: var(--accent);
+  border-color: transparent;
+}
+.prism-app .switch input:checked + .track::after {
+  transform: translateX(16px);
+  background: #fff;
+}
+.prism-app .switch input:focus-visible + .track {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+

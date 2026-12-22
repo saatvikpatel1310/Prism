@@ -1,0 +1,20 @@
+/*
+ * Prism's stylesheet, injected on StudentVUE pages by the content script.
+ * Everything is scoped under .prism-app, html.prism-login or .prism-pill, so
+ * it is inert on any page Prism doesn't touch. Order matters: later files
+ * refine earlier ones, exactly as one long sheet would.
+ */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './shell.css';
+@import './controls.css';
+@import './surfaces.css';
+@import './overview.css';
+@import './course.css';
+@import './pages.css';
+@import './overlays.css';
+@import './modes.css';
+@import './login.css';
+@import './pill.css';
+@import './planning.css';

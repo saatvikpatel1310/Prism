@@ -1,0 +1,35 @@
+/* ===========================================================================
+   Floating pill on classic StudentVUE pages
+   =========================================================================== */
+.prism-pill {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px 0 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: linear-gradient(#0f0f14, #0f0f14) padding-box, var(--spectrum) border-box;
+  color: #eeeef3;
+  font: 600 14px/1 var(--font-sans);
+  letter-spacing: 0;
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5), 0 0 30px -10px rgba(164, 150, 255, 0.6);
+  cursor: pointer;
+  transition: transform 200ms var(--ease);
+  text-transform: none;
+}
+.prism-pill:hover {
+  transform: translateY(-2px);
+}
+.prism-pill:focus-visible {
+  outline: 2px solid #a496ff;
+  outline-offset: 3px;
+}
+.prism-pill svg {
+  width: 22px;
+  height: 22px;
+}

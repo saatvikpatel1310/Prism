@@ -1,0 +1,431 @@
+/* ---------- Overview ---------- */
+.prism-app .hello {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+  margin: var(--s-2) 0 var(--s-6);
+}
+.prism-app .hello h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.prism-app .hello h1 em {
+  font-style: italic;
+  background: var(--spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
+  margin-right: -0.05em;
+}
+.prism-app .hello-sub {
+  margin-top: var(--s-2);
+  color: var(--text-2);
+  font-size: var(--fs-15);
+}
+
+.prism-app .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--s-4);
+  margin-bottom: var(--s-4);
+}
+.prism-app .gpa-card {
+  overflow: hidden;
+  padding: var(--s-6);
+  min-height: 248px;
+  display: flex;
+  flex-direction: column;
+}
+.prism-app .gpa-card::before {
+  content: '';
+  position: absolute;
+  inset: auto -20% -60% 30%;
+  height: 120%;
+  background: radial-gradient(closest-side, rgba(164, 150, 255, 0.22), transparent 70%);
+  pointer-events: none;
+}
+.prism-app .gpa-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-8);
+  flex-wrap: wrap;
+  margin-top: var(--s-2);
+}
+.prism-app .gpa-big {
+  font-family: var(--font-serif);
+  font-size: var(--fs-88);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.prism-app .gpa-mid {
+  font-family: var(--font-serif);
+  font-size: var(--fs-44);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-2);
+}
+.prism-app .gpa-label {
+  margin-top: var(--s-2);
+  color: var(--text-3);
+  font-size: var(--fs-13);
+}
+.prism-app .spectrum {
+  margin-top: auto;
+  padding-top: var(--s-6);
+}
+.prism-app .spectrum-bar {
+  display: flex;
+  gap: 3px;
+  height: 46px;
+  align-items: flex-end;
+}
+.prism-app .spectrum-seg {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, var(--gc), color-mix(in srgb, var(--gc) 40%, transparent));
+  opacity: 0.92;
+  transform-origin: bottom;
+  animation: prism-rise var(--t-slow) var(--ease) both;
+  transition: opacity var(--t-fast), filter var(--t-fast);
+  cursor: pointer;
+}
+.prism-app .spectrum-seg:hover,
+.prism-app .spectrum-seg:focus-visible {
+  opacity: 1;
+  filter: brightness(1.15) drop-shadow(0 0 12px var(--gc));
+}
+@keyframes prism-rise {
+  from {
+    transform: scaleY(0.05);
+    opacity: 0;
+  }
+}
+.prism-app .spectrum-labels {
+  display: flex;
+  gap: 3px;
+  margin-top: 6px;
+}
+.prism-app .spectrum-labels span {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-11);
+  color: var(--text-3);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prism-app .stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4);
+}
+.prism-app .stat {
+  padding: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-height: 116px;
+  text-align: left;
+  transition: border-color var(--t-fast), transform var(--t-fast) var(--ease);
+}
+.prism-app button.stat:hover {
+  border-color: var(--line-2);
+  transform: translateY(-1px);
+}
+.prism-app .stat-value {
+  font-family: var(--font-serif);
+  font-size: var(--fs-44);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-top: auto;
+  font-variant-numeric: tabular-nums;
+}
+.prism-app .stat-note {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.prism-app .section-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin: var(--s-8) 0 var(--s-4);
+}
+.prism-app .section-head h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--fs-32);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.prism-app .courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: var(--s-4);
+}
+.prism-app .course-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  text-align: left;
+  overflow: hidden;
+  transition: transform var(--t-med) var(--ease), border-color var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
+  animation: prism-card-in var(--t-slow) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+@keyframes prism-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+}
+.prism-app .course-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--gc) 14%, transparent), transparent 55%);
+  pointer-events: none;
+  opacity: 0.8;
+  transition: opacity var(--t-med);
+}
+.prism-app .course-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--gc) 35%, var(--line));
+  box-shadow: var(--shadow-2), 0 18px 40px -24px color-mix(in srgb, var(--gc) 60%, transparent);
+}
+.prism-app .course-card:hover::after {
+  opacity: 1;
+}
+.prism-app .cc-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+.prism-app .cc-title {
+  flex: 1;
+  min-width: 0;
+}
+.prism-app .cc-name {
+  font-weight: 600;
+  font-size: var(--fs-15);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.prism-app .cc-meta {
+  margin-top: 2px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prism-app .cc-mid {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-3);
+}
+.prism-app .cc-pct {
+  font-family: var(--font-serif);
+  font-size: 50px;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.prism-app .cc-pct small {
+  font-size: 0.48em;
+  color: var(--text-3);
+  margin-left: 2px;
+}
+.prism-app .cc-spark {
+  margin-left: auto;
+  width: 96px;
+  height: 38px;
+  flex: none;
+}
+.prism-app .cc-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  min-height: 22px;
+}
+.prism-app .catbar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+.prism-app .catbar span {
+  position: relative;
+  height: 100%;
+  background: color-mix(in srgb, var(--gc) 18%, var(--surface-3));
+  overflow: hidden;
+}
+.prism-app .catbar span i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--gc);
+  border-radius: 0 var(--r-full) var(--r-full) 0;
+  transition: width var(--t-slow) var(--ease);
+}
+
+.prism-app .skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: var(--r-1);
+}
+.prism-app .skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  animation: prism-shimmer 1.4s infinite;
+}
+.prism-app[data-theme='light'] .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+}
+@keyframes prism-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.prism-app .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+
+.prism-app .feed li + li {
+  border-top: 1px solid var(--line);
+}
+.prism-app .feed-row {
+  display: grid;
+  grid-template-columns: 4px minmax(0, 1fr) auto;
+  gap: var(--s-3);
+  align-items: center;
+  width: 100%;
+  padding: var(--s-3) var(--s-2);
+  margin: 0 calc(var(--s-2) * -1);
+  width: calc(100% + var(--s-4));
+  border-radius: var(--r-2);
+  text-align: left;
+  transition: background var(--t-fast);
+}
+.prism-app .feed-row:hover {
+  background: var(--surface-2);
+}
+.prism-app .feed-bar {
+  width: 4px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--gc);
+}
+.prism-app .feed-name {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prism-app .feed-sub {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prism-app .feed-score {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.prism-app .feed-score b {
+  display: block;
+  font-weight: 600;
+  color: var(--gc);
+}
+.prism-app .feed-score span {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.prism-app .insight {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  padding: var(--s-3);
+  border-radius: var(--r-3);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  text-align: left;
+  width: 100%;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+.prism-app button.insight:hover {
+  border-color: var(--line-2);
+  background: var(--surface-3);
+}
+.prism-app .insight + .insight {
+  margin-top: var(--s-2);
+}
+.prism-app .insight-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-2);
+  flex: none;
+  color: var(--gc);
+  background: color-mix(in srgb, var(--gc) 14%, transparent);
+}
+.prism-app .insight-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.prism-app .insight-title {
+  font-weight: 600;
+  font-size: var(--fs-13);
+}
+.prism-app .insight-text {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.prism-app .empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: var(--s-2);
+  padding: var(--s-8) var(--s-4);
+  color: var(--text-3);
+}
+.prism-app .empty svg {
+  width: 28px;
+  height: 28px;
+  opacity: 0.7;
+}
+.prism-app .empty b {
+  color: var(--text-2);
+  font-weight: 600;
+}
+

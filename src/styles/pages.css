@@ -1,0 +1,105 @@
+/* ---------- GPA view ---------- */
+.prism-app .gpa-hero {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin-bottom: var(--s-4);
+}
+.prism-app .gpa-tile {
+  padding: var(--s-6);
+  overflow: hidden;
+}
+.prism-app .gpa-tile .gpa-big {
+  font-size: 72px;
+  margin-top: var(--s-3);
+}
+.prism-app .table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+}
+.prism-app .table th {
+  text-align: left;
+  font-size: var(--fs-11);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: 0 var(--s-3) var(--s-2);
+  border-bottom: 1px solid var(--line);
+}
+.prism-app .table td {
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.prism-app .table tr:last-child td {
+  border-bottom: 0;
+}
+.prism-app .table .r {
+  text-align: right;
+}
+.prism-app .table .select,
+.prism-app .table .input {
+  min-height: 32px;
+}
+.prism-app .table .input.num {
+  width: 72px;
+}
+.prism-app .table-scroll {
+  overflow-x: auto;
+  margin: 0 calc(var(--s-6) * -1);
+  padding: 0 var(--s-6);
+}
+.prism-app .terms {
+  display: grid;
+  gap: var(--s-2);
+}
+.prism-app .term-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) 90px 90px 80px 34px;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+/* ---------- Settings ---------- */
+.prism-app .settings {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 820px;
+}
+.prism-app .setting {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--line);
+}
+.prism-app .setting:first-of-type {
+  border-top: 0;
+}
+.prism-app .setting-text {
+  flex: 1;
+  min-width: 0;
+}
+.prism-app .setting-title {
+  font-weight: 600;
+}
+.prism-app .setting-desc {
+  color: var(--text-3);
+  font-size: var(--fs-13);
+  max-width: 60ch;
+}
+.prism-app .log {
+  max-height: 220px;
+  overflow: auto;
+  padding: var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: var(--fs-11);
+  color: var(--text-2);
+  white-space: pre-wrap;
+}
+
