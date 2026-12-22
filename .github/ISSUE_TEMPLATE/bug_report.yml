@@ -1,0 +1,29 @@
+name: Bug report
+description: Prism showed something wrong, or didn't load for your district
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please don't paste grades, names, or screenshots that show them. The diagnostics report below contains none.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics report
+      description: In Prism, open Settings → Diagnostics → Copy report, and paste it here.
+      render: text
+  - type: input
+    id: district
+    attributes:
+      label: District portal host (optional)
+      description: e.g. yourdistrict.edupoint.com, so the fix can be checked against that StudentVUE build
+  - type: input
+    id: chrome
+    attributes:
+      label: Prism version, Chrome version and OS
