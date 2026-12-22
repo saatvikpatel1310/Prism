@@ -340,7 +340,8 @@ export class StudentVueClient {
 
     options.onProgress?.({ stage: 'classes', done: 0, total: 0 });
     const { classes, focusKey } = await this.classList(ctx, period);
-    const listingFor = (cls: FocusClass) => ctx.listings.find((l) => l.classID === cls.ID);
+    // IDs arrive as numbers in some districts and strings in others.
+    const listingFor = (cls: FocusClass) => ctx.listings.find((l) => Number(l.classID) === Number(cls.ID));
 
     // Placeholders first, so the overview can show every class while they load.
     const courses: Course[] = classes.map((cls) => ({
