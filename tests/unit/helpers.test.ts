@@ -24,6 +24,13 @@ describe('fuzzyScore', () => {
     expect(fuzzyScore('xyz', 'AP Biology')).toBe(0);
     expect(fuzzyScore('', 'anything')).toBe(1);
   });
+
+  it('only accepts letters-in-order when they sit close together', () => {
+    expect(fuzzyScore('chem', 'Focus: what matters most Go to')).toBe(0);
+    expect(fuzzyScore('chem', 'Switch to light theme Actions')).toBe(0);
+    expect(fuzzyScore('chem', 'Honors Chemistry Classes')).toBe(2);
+    expect(fuzzyScore('apwh', 'AP World History Classes')).toBe(1);
+  });
 });
 
 describe('smoothPath', () => {
