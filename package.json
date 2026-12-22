@@ -1,0 +1,42 @@
+{
+  "name": "prism-for-studentvue",
+  "version": "1.1.0",
+  "private": true,
+  "description": "StudentVUE in full color: exact grades, what-if mode, the score you need, GPA and trends, computed in your browser from your own account.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Saatvik Patel",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saatvikpatel1310/Prism.git"
+  },
+  "scripts": {
+    "dev": "node scripts/build.mjs --watch",
+    "build": "node scripts/build.mjs",
+    "zip": "node scripts/build.mjs --zip",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "screenshots": "node scripts/build.mjs && cross-env SCREENSHOTS=1 playwright test screenshots",
+    "mock": "node mock/server.mjs",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "cross-env": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
