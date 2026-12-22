@@ -221,8 +221,8 @@ export function GpaPage() {
                         }}
                       />
                     </td>
-                    <td class="r num stealth">{unweighted !== undefined ? compact(unweighted, 2) : '—'}</td>
-                    <td class="r num stealth">{weighted !== undefined ? compact(weighted, 2) : '—'}</td>
+                    <td class="r num stealth">{fixed(unweighted, 2)}</td>
+                    <td class="r num stealth">{fixed(weighted, 2)}</td>
                   </tr>
                 );
               })}
