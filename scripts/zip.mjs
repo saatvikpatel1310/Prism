@@ -11,6 +11,13 @@ const CRC_TABLE = new Uint32Array(256).map((_, n) => {
   return c >>> 0;
 });
 
+/**
+ * 1980-01-01 00:00, the earliest valid DOS timestamp (time in the low 16 bits,
+ * date in the high). A fixed stamp keeps builds byte-for-byte reproducible;
+ * an all-zero one is an invalid date that some unzip tools warn about.
+ */
+const DOS_DATE_TIME = ((0 << 9) | (1 << 5) | 1) << 16;
+
 function crc32(buf) {
   let crc = 0xffffffff;
   for (const byte of buf) crc = CRC_TABLE[(crc ^ byte) & 0xff] ^ (crc >>> 8);
@@ -38,7 +45,7 @@ export function zip(files) {
     local.writeUInt16LE(20, 4); // version needed
     local.writeUInt16LE(0x0800, 6); // UTF-8 names
     local.writeUInt16LE(useDeflate ? 8 : 0, 8);
-    local.writeUInt32LE(0, 10); // time + date
+    local.writeUInt32LE(DOS_DATE_TIME, 10);
     local.writeUInt32LE(crc, 14);
     local.writeUInt32LE(body.length, 18);
     local.writeUInt32LE(data.length, 22);
@@ -51,7 +58,7 @@ export function zip(files) {
     central.writeUInt16LE(20, 6);
     central.writeUInt16LE(0x0800, 8);
     central.writeUInt16LE(useDeflate ? 8 : 0, 10);
-    central.writeUInt32LE(0, 12);
+    central.writeUInt32LE(DOS_DATE_TIME, 12);
     central.writeUInt32LE(crc, 16);
     central.writeUInt32LE(body.length, 20);
     central.writeUInt32LE(data.length, 24);
