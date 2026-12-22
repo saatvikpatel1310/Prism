@@ -98,6 +98,7 @@ export interface GradebookOptions {
  */
 export class StudentVueClient {
   private readonly log: string[] = [];
+  private identity: Promise<StudentSummary | undefined> | undefined;
 
   constructor(
     readonly base: string,
@@ -200,6 +201,15 @@ export class StudentVueClient {
     }
   }
 
+  /**
+   * Who is signed in, fetched once per page. Prism needs it before showing
+   * anything cached, and loading the gradebook reuses the same answer.
+   */
+  identify(): Promise<StudentSummary | undefined> {
+    this.identity ??= this.summary();
+    return this.identity;
+  }
+
   /** Cheap session check: false only when the session has definitely expired. */
   async ping(): Promise<boolean> {
     try {
@@ -211,7 +221,7 @@ export class StudentVueClient {
   }
 
   async context(): Promise<PortalContext> {
-    const summary = await this.summary();
+    const summary = await this.identify();
     const student = summary?.students?.[0];
     const studentGU = student?.studentGU ?? summary?.personGU ?? '';
     const agu = String(student?.agu ?? '0');

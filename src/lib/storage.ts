@@ -35,6 +35,18 @@ export async function removeStore(key: string): Promise<void> {
   }
 }
 
+/** Every stored key that starts with `prefix`. */
+export async function listKeys(prefix: string): Promise<string[]> {
+  try {
+    const keys = hasChromeStorage()
+      ? Object.keys(await chrome.storage.local.get(null))
+      : Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) ?? '');
+    return keys.filter((k) => k.startsWith(prefix));
+  } catch {
+    return [];
+  }
+}
+
 /**
  * Keys the content script reads synchronously at document_start, before
  * chrome.storage could answer. They live in the portal's own localStorage

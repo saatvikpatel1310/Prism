@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseRoute, routeHash } from '../../src/app/route';
 import { smoothPath } from '../../src/lib/chart';
 import { fuzzyScore } from '../../src/lib/fuzzy';
-import { loginUrl, portalBase, readStudent, sortByPeriod } from '../../src/studentvue/portal';
+import { loginUrl, portalBase, readStudent, sortByPeriod, studentKey } from '../../src/studentvue/portal';
 import { course } from './helpers';
 
 describe('routes', () => {
@@ -77,6 +77,16 @@ describe('portal', () => {
       photo: undefined,
     });
     expect(readStudent({ students: [{ name: 'Sam Lee', grade: 0 }] })).toMatchObject({ firstName: 'Sam', grade: undefined });
+  });
+
+  it('derives a stable, opaque storage key per student', () => {
+    const alex = { students: [{ studentGU: '6C1F0E2A-0001' }] };
+    const jamie = { students: [{ studentGU: '6C1F0E2A-0002' }] };
+    expect(studentKey(alex)).toBe(studentKey(alex));
+    expect(studentKey(alex)).not.toBe(studentKey(jamie));
+    expect(studentKey(alex)).not.toContain('6C1F');
+    expect(studentKey({ personGU: 'parent-1' })).toMatch(/^[0-9a-z]+$/);
+    expect(studentKey(undefined)).toBe('anon');
   });
 
   it('accepts a bare base64 photo but drops anything else that is not a URL', () => {

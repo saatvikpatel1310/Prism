@@ -68,6 +68,22 @@ export function readStudent(summary: StudentSummary | undefined, school?: FocusS
   };
 }
 
-export const periodGU = (p: FocusPeriod): string => p.GU ?? p.Gu ?? '';
+/**
+ * A short, stable key for the signed-in student, used to keep each student's
+ * data apart in storage. It's a hash (FNV-1a) of their StudentVUE id, so the
+ * id itself never appears in a storage key.
+ */
+export function studentKey(summary: StudentSummary | undefined): string {
+  const id = summary?.students?.[0]?.studentGU ?? summary?.personGU ?? '';
+  if (!id) return 'anon';
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < id.length; i++) {
+    hash ^= id.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+export const periodGU =(p: FocusPeriod): string => p.GU ?? p.Gu ?? '';
 export const orgYearGU = (p: FocusPeriod): string => p.OrgYearGU ?? p.OrgYearGu ?? '';
 export const markPeriodGU = (p: FocusPeriod): string => p.MarkPeriods?.[0]?.GU ?? p.MarkPeriods?.[0]?.Gu ?? '';

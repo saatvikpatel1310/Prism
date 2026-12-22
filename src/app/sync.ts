@@ -1,10 +1,10 @@
 import { batch, effect } from '@preact/signals';
 import { DEFAULT_GPA_SETTINGS } from '../lib/gpa';
 import { currentPct } from '../lib/grades';
-import { PAGE_KEYS, readStore, removeStore, writeStore } from '../lib/storage';
+import { PAGE_KEYS, listKeys, readStore, removeStore, writeStore } from '../lib/storage';
 import type { Assignment, Course, Gradebook } from '../lib/types';
 import { AuthError, CACHE_VERSION, type PortalContext } from '../studentvue/client';
-import { loginUrl } from '../studentvue/portal';
+import { loginUrl, studentKey } from '../studentvue/portal';
 import {
   $gpaData,
   $gradebook,
@@ -18,7 +18,9 @@ import {
   BASE,
   DEFAULT_SETTINGS,
   KEYS,
+  LEGACY_PREFIX,
   client,
+  setStudent,
   toast,
   type GpaData,
   type Settings,
@@ -44,11 +46,30 @@ let cachedContext: PortalContext | undefined;
 /** Increments per load, so a slow earlier load can't overwrite a newer one. */
 let loadSeq = 0;
 
+/**
+ * v1.0 and v1.1 stored grade data per portal, not per student. Past terms and
+ * GPA overrides were typed in by hand, so they move to the first student seen;
+ * the cache and snapshots are rebuilt on the next load, so they're dropped.
+ */
+async function migrateLegacyData(): Promise<void> {
+  const legacyGpa = `${LEGACY_PREFIX}:gpa`;
+  const gpa = await readStore<GpaData>(legacyGpa);
+  if (gpa && !(await readStore(KEYS.gpa()))) await writeStore(KEYS.gpa(), gpa);
+  const stale = await listKeys(`${LEGACY_PREFIX}:seen:`);
+  for (const key of [legacyGpa, `${LEGACY_PREFIX}:gradebook`, ...stale]) await removeStore(key);
+}
+
 export async function initSync(): Promise<void> {
+  // Know who is signed in before showing anything cached. An expired session
+  // is handled by the first load; here it just means "nobody yet".
+  const summary = await client.identify().catch(() => undefined);
+  setStudent(studentKey(summary));
+  await migrateLegacyData();
+
   const [settings, gpa, cache] = await Promise.all([
     readStore<Partial<Settings>>(KEYS.settings),
-    readStore<Partial<GpaData>>(KEYS.gpa),
-    readStore<Gradebook>(KEYS.cache),
+    readStore<Partial<GpaData>>(KEYS.gpa()),
+    readStore<Gradebook>(KEYS.cache()),
   ]);
   batch(() => {
     if (settings) {
@@ -207,7 +228,7 @@ export async function loadGrades(periodIndex?: number): Promise<void> {
       $status.value = 'ready';
       $refreshing.value = false;
     });
-    void writeStore(KEYS.cache, gradebook);
+    void writeStore(KEYS.cache(), gradebook);
     if (!$navLinks.value.length) {
       client
         .navigation(cachedContext?.gradebookHtml)
@@ -244,6 +265,6 @@ export function openClassic(href?: string): void {
 }
 
 export async function clearCache(): Promise<void> {
-  await removeStore(KEYS.cache);
+  await removeStore(KEYS.cache());
   toast('Cached grades cleared');
 }

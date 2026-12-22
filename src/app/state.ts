@@ -80,16 +80,29 @@ export interface Toast {
   tone: 'ok' | 'warn' | 'err';
 }
 
-/** The portal this tab belongs to. Data is stored per portal, so two districts never mix. */
+/** The portal this tab belongs to. */
 export const BASE = portalBase();
-const STORE_PREFIX = `prism:${new URL(BASE).host}${new URL(BASE).pathname}`;
+/** Before v1.2 grade data was keyed by portal alone; see migrateLegacyData in sync.ts. */
+export const LEGACY_PREFIX = `prism:${new URL(BASE).host}${new URL(BASE).pathname}`;
+
+/**
+ * Grade data is stored per portal *and* per student, so siblings sharing a
+ * browser never see each other's grades, not even for the instant before a
+ * refresh. Set once the signed-in student is known.
+ */
+let student = 'anon';
+export const setStudent = (key: string): void => {
+  student = key;
+};
+const prefix = () => `${LEGACY_PREFIX}:${student}`;
+
 export const KEYS = {
   settings: 'prism:settings',
-  cache: `${STORE_PREFIX}:gradebook`,
-  gpa: `${STORE_PREFIX}:gpa`,
-  /** Name and start date: next year's "Semester 1" must not compare against this year's. */
-  snapshot: (period: Pick<GradingPeriod, 'name' | 'start'>) => `${STORE_PREFIX}:seen:${period.name}@${period.start ?? ''}`,
   lastPortal: 'prism:lastPortal',
+  cache: () => `${prefix()}:gradebook`,
+  gpa: () => `${prefix()}:gpa`,
+  /** Name and start date: next year's "Semester 1" must not compare against this year's. */
+  snapshot: (period: Pick<GradingPeriod, 'name' | 'start'>) => `${prefix()}:seen:${period.name}@${period.start ?? ''}`,
 };
 
 const PORTAL = (sessionStorage.getItem(PAGE_KEYS.portal) ?? 'StudentVUE') as PortalKind;
@@ -168,7 +181,7 @@ export function updateGpaSettings(patch: Partial<GpaSettings>): void {
 
 export function updateGpaData(patch: Partial<GpaData>): void {
   $gpaData.value = { ...$gpaData.value, ...patch };
-  void writeStore(KEYS.gpa, $gpaData.value);
+  void writeStore(KEYS.gpa(), $gpaData.value);
 }
 
 export function updateGpaCourse(courseName: string, patch: GpaCourseSettings): void {
