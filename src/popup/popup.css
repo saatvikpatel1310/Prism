@@ -1,0 +1,158 @@
+@font-face {
+  font-family: 'Prism Serif';
+  src: url('fonts/instrument-serif-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Prism Sans';
+  src: url('fonts/geist-var.woff2') format('woff2');
+  font-weight: 100 900;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  width: 340px;
+  background: #0b0b0f;
+  color: #eeeef3;
+  font: 14px/1.5 'Prism Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.pop {
+  position: relative;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  overflow: hidden;
+}
+.pop::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 300px;
+  height: 260px;
+  background: conic-gradient(from 200deg, transparent, rgba(255, 157, 92, 0.18), rgba(61, 220, 151, 0.16), rgba(98, 174, 255, 0.2), rgba(164, 150, 255, 0.24), transparent);
+  filter: blur(50px);
+  pointer-events: none;
+}
+.pop-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pop-logo {
+  width: 34px;
+  height: 34px;
+}
+h1 {
+  margin: 0;
+  font: 400 28px/1 'Prism Serif', Georgia, serif;
+}
+.sub {
+  margin: 2px 0 0;
+  color: #8a8a9c;
+  font-size: 12px;
+}
+.ver {
+  margin-left: auto;
+  font-size: 11px;
+  color: #8a8a9c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.status {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #15151b;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.status .dot {
+  width: 9px;
+  height: 9px;
+  margin-top: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: #8a8a9c;
+}
+.status.on .dot {
+  background: #3ddc97;
+  box-shadow: 0 0 12px #3ddc97;
+}
+.status b {
+  font-weight: 600;
+}
+.status p {
+  margin: 2px 0 0;
+  color: #ababba;
+  font-size: 13px;
+}
+.primary {
+  position: relative;
+  height: 42px;
+  border: 0;
+  border-radius: 12px;
+  background: #eeeef3;
+  color: #0b0b0f;
+  font: 600 14px 'Prism Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+.primary:hover {
+  filter: brightness(0.92);
+}
+.primary:focus-visible,
+.row input:focus-visible {
+  outline: 2px solid #a496ff;
+  outline-offset: 2px;
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.row span {
+  flex: 1;
+  display: grid;
+}
+.row small {
+  color: #8a8a9c;
+  font-size: 12px;
+}
+.row input {
+  width: 18px;
+  height: 18px;
+  accent-color: #a496ff;
+}
+.keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  font-size: 12px;
+  color: #ababba;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 4px;
+  margin-right: 3px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #1c1c24;
+  color: #eeeef3;
+  font: 600 10px/16px 'Prism Sans', system-ui, sans-serif;
+  text-align: center;
+}
+footer {
+  font-size: 11px;
+  color: #8a8a9c;
+  text-align: center;
+}

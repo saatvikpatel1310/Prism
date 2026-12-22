@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Prism</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="pop">
+      <header class="pop-head">
+        <svg class="pop-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff6382" /><stop offset=".2" stop-color="#ff9d5c" /><stop offset=".4" stop-color="#f5c451" /><stop offset=".6" stop-color="#3ddc97" /><stop offset=".8" stop-color="#62aeff" /><stop offset="1" stop-color="#a496ff" />
+            </linearGradient>
+          </defs>
+          <path d="M1 19.5 L12.5 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M21 15.2 L35 9.5 L35 25.5 L21.6 19.4 Z" fill="url(#g)" />
+          <path d="M17 4.5 L28.5 27.5 H5.5 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="#15151b" />
+        </svg>
+        <div>
+          <h1>Prism</h1>
+          <p class="sub">for StudentVUE</p>
+        </div>
+        <span class="ver" id="ver"></span>
+      </header>
+
+      <section class="status" id="status">
+        <span class="dot"></span>
+        <div>
+          <b id="status-title">Checking this tab…</b>
+          <p id="status-text"></p>
+        </div>
+      </section>
+
+      <button class="primary" id="go" hidden>Open Prism</button>
+
+      <label class="row">
+        <span>
+          <b>Open automatically</b>
+          <small>Replace StudentVUE’s home and Grade Book with Prism</small>
+        </span>
+        <input type="checkbox" id="auto" checked />
+      </label>
+
+      <section class="keys" aria-label="Keyboard shortcuts">
+        <div><kbd>Ctrl</kbd><kbd>K</kbd> Jump anywhere</div>
+        <div><kbd>W</kbd> What-if mode</div>
+        <div><kbd>.</kbd> Stealth mode</div>
+        <div><kbd>1</kbd>–<kbd>9</kbd> Open a class</div>
+      </section>
+
+      <footer>No servers, no tracking, never sees your password.</footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
