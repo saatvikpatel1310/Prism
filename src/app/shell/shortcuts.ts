@@ -1,5 +1,15 @@
 import { useEffect } from 'preact/hooks';
-import { $courses, $drawerOpen, $paletteOpen, $route, $settings, $shortcutsOpen, navigate, updateSettings } from '../state';
+import {
+  $courses,
+  $drawerOpen,
+  $paletteOpen,
+  $paletteQuery,
+  $route,
+  $settings,
+  $shortcutsOpen,
+  navigate,
+  updateSettings,
+} from '../state';
 import { refresh } from '../sync';
 
 /** True while the user is typing into a field, when single-key shortcuts must stay out of the way. */
@@ -35,6 +45,12 @@ export function useShortcuts(): void {
         else if ($drawerOpen.value) $drawerOpen.value = false;
         else if (isTyping(e)) (e.target as HTMLElement).blur();
         else if ($route.value.name !== 'overview') navigate({ name: 'overview' });
+        return;
+      }
+      // Keys typed in the instant between Ctrl+K and the palette's input mounting belong to its query.
+      if ($paletteOpen.value && !isTyping(e) && e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        $paletteQuery.value += e.key;
         return;
       }
       if (isTyping(e) || e.metaKey || e.ctrlKey || e.altKey || $paletteOpen.value || $shortcutsOpen.value) return;

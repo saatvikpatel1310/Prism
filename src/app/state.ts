@@ -124,6 +124,8 @@ export const $snapshot = signal<Snapshot | null>(null);
 export const $navLinks = signal<NavLink[]>([]);
 export const $toasts = signal<Toast[]>([]);
 export const $paletteOpen = signal(false);
+/** The palette's search text. A signal so keys typed before its input mounts aren't lost. */
+export const $paletteQuery = signal('');
 export const $drawerOpen = signal(false);
 export const $shortcutsOpen = signal(false);
 export const $prefersDark = signal(typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)').matches : true);

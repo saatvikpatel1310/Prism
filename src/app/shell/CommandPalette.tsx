@@ -24,6 +24,7 @@ import {
   $editing,
   $navLinks,
   $paletteOpen,
+  $paletteQuery,
   $settings,
   $shortcutsOpen,
   $theme,
@@ -45,7 +46,8 @@ interface Command {
 
 /** Ctrl/⌘K: jump to any page or class, or run any action, by typing a few letters. */
 export function CommandPalette() {
-  const [query, setQuery] = useState('');
+  const query = $paletteQuery.value;
+  const setQuery = (text: string) => ($paletteQuery.value = text);
   const [selected, setSelected] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const listbox = useRef<HTMLDivElement>(null);
@@ -135,7 +137,10 @@ export function CommandPalette() {
         .map((r) => r.c)
     : commands;
 
-  useEffect(() => input.current?.focus(), []);
+  useEffect(() => {
+    input.current?.focus();
+    return () => ($paletteQuery.value = '');
+  }, []);
   useEffect(() => setSelected(0), [query]);
   useEffect(() => {
     listbox.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
