@@ -69,7 +69,7 @@ export async function initSync(): Promise<void> {
     }
   });
   const period = cache?.periods?.[cache.periodIndex];
-  if (period) $snapshot.value = (await readStore<Snapshot>(KEYS.snapshot(period.name))) ?? null;
+  if (period) $snapshot.value = (await readStore<Snapshot>(KEYS.snapshot(period))) ?? null;
 
   // Lets the toolbar popup offer "Open my StudentVUE" from any tab.
   void writeStore(KEYS.lastPortal, { url: new URL('PXP2_Gradebook.aspx?AGU=0', BASE).href, at: Date.now() });
@@ -124,7 +124,7 @@ function saveSnapshot(): void {
   const gradebook = $gradebook.value;
   if (!gradebook || $status.value !== 'ready' || $refreshing.value) return;
   const period = gradebook.periods[gradebook.periodIndex];
-  if (period) void writeStore(KEYS.snapshot(period.name), takeSnapshot(gradebook));
+  if (period) void writeStore(KEYS.snapshot(period), takeSnapshot(gradebook));
 }
 
 export function markAllSeen(): void {
@@ -133,7 +133,7 @@ export function markAllSeen(): void {
   const snapshot = takeSnapshot(gradebook);
   $snapshot.value = snapshot;
   const period = gradebook.periods[gradebook.periodIndex];
-  if (period) void writeStore(KEYS.snapshot(period.name), snapshot);
+  if (period) void writeStore(KEYS.snapshot(period), snapshot);
   toast('All caught up');
 }
 
@@ -194,12 +194,12 @@ export async function loadGrades(periodIndex?: number): Promise<void> {
     cachedContext = result.ctx;
 
     const gradebook = result.gradebook;
-    const periodName = gradebook.periods[gradebook.periodIndex]?.name ?? '';
-    let snapshot = await readStore<Snapshot>(KEYS.snapshot(periodName));
+    const period = gradebook.periods[gradebook.periodIndex] ?? { name: '', start: undefined };
+    let snapshot = await readStore<Snapshot>(KEYS.snapshot(period));
     if (!snapshot) {
       // First visit to this period: everything already there counts as seen.
       snapshot = takeSnapshot(gradebook);
-      void writeStore(KEYS.snapshot(periodName), snapshot);
+      void writeStore(KEYS.snapshot(period), snapshot);
     }
     batch(() => {
       $gradebook.value = gradebook;

@@ -3,7 +3,7 @@ import { courseGrade, currentPct, hasWhatIf, letterFor, scaleFor, type ScaleSett
 import { DEFAULT_GPA_SETTINGS, detectLevel, type CourseLevel, type GpaSettings } from '../lib/gpa';
 import { PAGE_KEYS, writeStore } from '../lib/storage';
 import { uid } from '../lib/format';
-import type { Course, Gradebook, GradeScale, NavLink, WhatIf } from '../lib/types';
+import type { Course, Gradebook, GradeScale, GradingPeriod, NavLink, WhatIf } from '../lib/types';
 import { StudentVueClient } from '../studentvue/client';
 import { portalBase, type PortalKind } from '../studentvue/portal';
 import { parseRoute, routeHash, type Route } from './route';
@@ -87,7 +87,8 @@ export const KEYS = {
   settings: 'prism:settings',
   cache: `${STORE_PREFIX}:gradebook`,
   gpa: `${STORE_PREFIX}:gpa`,
-  snapshot: (period: string) => `${STORE_PREFIX}:seen:${period}`,
+  /** Name and start date: next year's "Semester 1" must not compare against this year's. */
+  snapshot: (period: Pick<GradingPeriod, 'name' | 'start'>) => `${STORE_PREFIX}:seen:${period.name}@${period.start ?? ''}`,
   lastPortal: 'prism:lastPortal',
 };
 
