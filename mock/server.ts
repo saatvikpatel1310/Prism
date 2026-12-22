@@ -40,7 +40,7 @@ function assignmentsIn(cls: ClassSpec, gu: string | undefined): [AssignmentSpec,
 const scoreOf = (a: AssignmentSpec) => (a[5] === 'missing' && a[4] === null ? 0 : a[4]);
 
 /** StudentVUE's own grade: category totals (hidden work included), weighted or total points, rounded to 0.1. */
-function officialGrade(cls: ClassSpec, list: [AssignmentSpec, number][]) {
+export function officialGrade(cls: ClassSpec, list: [AssignmentSpec, number][]) {
   const totals = new Map<string, { points: number; possible: number }>();
   for (const [a] of list) {
     const score = scoreOf(a);
@@ -108,7 +108,7 @@ function gridRow(cls: ClassSpec, a: AssignmentSpec, i: number) {
   };
 }
 
-function classDetailHtml(cls: ClassSpec, gu: string | undefined): string {
+export function classDetailHtml(cls: ClassSpec, gu: string | undefined): string {
   const list = assignmentsIn(cls, gu);
   const grade = officialGrade(cls, list);
   const rows = list.filter(([a]) => a[5] !== 'hidden').map(([a, i]) => gridRow(cls, a, i));
@@ -133,7 +133,7 @@ function classDetailHtml(cls: ClassSpec, gu: string | undefined): string {
 </div>`;
 }
 
-function classData(cls: ClassSpec, gu: string | undefined) {
+export function classData(cls: ClassSpec, gu: string | undefined) {
   const list = assignmentsIn(cls, gu);
   const grade = officialGrade(cls, list);
   const names = categoryNames(cls);
