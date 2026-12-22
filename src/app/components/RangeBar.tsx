@@ -21,7 +21,12 @@ export function RangeBar({
   const lo = Math.max(0, Math.floor(Math.min(min, now) - 3));
   const hi = Math.ceil(Math.max(max, now, lo + 8) + 3);
   const at = (pct: number) => `${((Math.min(hi, Math.max(lo, pct)) - lo) / (hi - lo)) * 100}%`;
-  const cutoffs = scale.filter((c) => c.min > lo && c.min < hi);
+  // Plus/minus scales put a cutoff every ~3 points; keep labels at least 7% of the bar apart.
+  const cutoffs: GradeScale = [];
+  for (const c of scale.filter((c) => c.min > lo && c.min < hi)) {
+    const last = cutoffs[cutoffs.length - 1];
+    if (!last || ((last.min - c.min) / (hi - lo)) * 100 >= 7) cutoffs.push(c);
+  }
   const fixedGrade = Math.abs(max - min) < 0.005;
 
   return (
