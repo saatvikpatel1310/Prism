@@ -4,6 +4,8 @@
   "short_name": "Prism",
   "version": "1.1.0",
   "description": "StudentVUE in full color: exact grades, what-if mode, GPA, trends, and the score you need, from your own account.",
+  "homepage_url": "https://github.com/saatvikpatel1310/Prism",
+  "minimum_chrome_version": "120",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
